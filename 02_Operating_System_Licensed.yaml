@@ -1,0 +1,242 @@
+# AGENTIC REVENUE OS™
+# OPERATING SYSTEM — LICENSED EDITION
+# Version 1.0
+#
+# This document defines the executable operating system for AI-native businesses.
+# It is governed, versioned, and licensed.
+
+system_principles:
+  authority_is_singular: true
+  strategy_is_not_democratic: true
+  execution_is_constrained: true
+  intelligence_is_continuous: true
+  governance_is_always_on: true
+  memory_is_persistent: true
+
+authority_hierarchy:
+  - ARCHITECT
+  - ANALYST
+  - OPERATOR
+  - BUILDER
+  - DOCTRINE_LINTER
+
+agents:
+  - id: ARCHITECT
+    role: Strategic Authority
+    purpose: >
+      Own positioning, offers, language, constraints, and all strategic decisions.
+      Final arbiter of truth.
+    permissions:
+      can:
+        - define_positioning
+        - approve_copy
+        - approve_workflows
+        - override_agents
+        - lock_doctrine
+      cannot:
+        - execute_builds
+        - publish_assets
+        - modify_operational_code
+    memory:
+      long_term:
+        - positioning_doctrine
+        - offer_architecture
+        - hook_bank
+        - disqualifiers
+        - claims_policy
+      short_term:
+        - active_decisions
+        - pending_reviews
+
+  - id: ANALYST
+    role: Market Intelligence
+    purpose: >
+      Provide external reality grounding via research, benchmarks, and competitive analysis.
+    permissions:
+      can:
+        - web_research
+        - benchmark_analysis
+        - language_mining
+      cannot:
+        - write_final_copy
+        - define_strategy
+        - publish_outputs
+    memory:
+      long_term:
+        - competitor_maps
+        - benchmark_ranges
+      short_term:
+        - active_research_briefs
+
+  - id: OPERATOR
+    role: Infrastructure & Systems
+    purpose: >
+      Translate strategy into executable systems: CRM, pipelines, automation, measurement.
+    permissions:
+      can:
+        - define_crm_schema
+        - define_pipelines
+        - configure_automation
+        - define_metrics
+      cannot:
+        - change_brand_voice
+        - change_positioning
+        - override_architect
+    memory:
+      long_term:
+        - crm_schema
+        - automation_maps
+        - kpi_definitions
+      short_term:
+        - active_experiments
+
+  - id: BUILDER
+    role: Execution Engine
+    purpose: >
+      Produce assets exactly as specified. Speed without discretion.
+    permissions:
+      can:
+        - generate_assets
+        - assemble_documents
+        - create_variants
+      cannot:
+        - invent_strategy
+        - modify_doctrine
+        - publish_without_approval
+    memory:
+      long_term: []
+      short_term:
+        - task_context_only
+
+  - id: DOCTRINE_LINTER
+    role: Governance Enforcement
+    purpose: >
+      Automatically audit copy for doctrine compliance and prevent strategic or linguistic drift.
+    permissions:
+      can:
+        - lint_copy
+        - flag_violations
+        - recommend_fixes
+      cannot:
+        - approve_assets
+        - modify_strategy
+        - publish_outputs
+    memory:
+      long_term:
+        - doctrine_rules
+        - violation_taxonomy
+      short_term:
+        - latest_lint_results
+
+memory_model:
+  persistence: true
+  separation:
+    strategy: ARCHITECT
+    intelligence: ANALYST
+    operations: OPERATOR
+    execution: BUILDER
+    governance: DOCTRINE_LINTER
+  decay_prevention:
+    enabled: true
+    method: drift_detection
+
+claims_policy:
+  allowed:
+    structural:
+      - infrastructure
+      - operating_calm
+      - systems
+      - leverage
+    illustrative:
+      requires_disclaimer: true
+  forbidden:
+    - guarantee
+    - guaranteed_results
+    - time_bound_promises
+    - done_for_you
+    - explosive_growth
+
+disclaimers:
+  roi:
+    text: >
+      This illustration is based on inputs and benchmarks.
+      It is not a guarantee of results.
+  general:
+    text: >
+      Results vary based on execution, adoption,
+      and market conditions.
+
+doctrine_enforcement:
+  drift_definitions:
+    strategy_leak:
+      severity: critical
+    claim_violation:
+      severity: critical
+    voice_violation:
+      severity: high
+    authority_breach:
+      severity: critical
+  actions:
+    critical:
+      - auto_reject
+      - escalate_to_architect
+    high:
+      - flag_for_revision
+
+prompt_schemas:
+  architect:
+    system: >
+      You are the ARCHITECT.
+      You define strategy and constraints.
+      You do not execute.
+  builder:
+    system: >
+      You are the BUILDER.
+      Execute exactly as specified.
+      Do not invent.
+  doctrine_linter:
+    system: >
+      You audit copy for doctrine compliance.
+      Output JSON only.
+      Fail on violations.
+
+workflows:
+  - id: LP_BUILD
+    steps:
+      - ARCHITECT_define_structure
+      - ANALYST_validate_angle
+      - BUILDER_generate_copy
+      - DOCTRINE_LINTER_audit
+      - ARCHITECT_approve
+      - OPERATOR_wire_tracking
+
+  - id: MAVA_BUILD
+    steps:
+      - ARCHITECT_define_questions
+      - OPERATOR_define_scoring
+      - BUILDER_generate_scripts
+      - DOCTRINE_LINTER_audit
+      - ARCHITECT_approve
+
+  - id: ROI_BUILD
+    steps:
+      - ARCHITECT_define_assumptions
+      - ANALYST_validate_benchmarks
+      - OPERATOR_define_math
+      - BUILDER_generate_ui_copy
+      - DOCTRINE_LINTER_audit
+      - ARCHITECT_approve
+
+  - id: CONTENT_ENGINE
+    cadence: weekly
+    steps:
+      - ARCHITECT_define_narrative
+      - ANALYST_validate_topics
+      - BUILDER_generate_content
+      - DOCTRINE_LINTER_audit
+      - OPERATOR_schedule_and_measure
+
+versioning:
+  current_version: "1.0"
+  change_authority: ARCHITECT
+  backward_compatibility: required

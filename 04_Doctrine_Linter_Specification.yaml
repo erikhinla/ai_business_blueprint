@@ -1,0 +1,157 @@
+# DOCTRINE LINTER
+# SPECIFICATION
+# Agentic Revenue OS™ — Version 1.0
+#
+# The Doctrine Linter audits language, claims, tone, and structure before anything ships.
+# It does not reason. It enforces.
+
+purpose:
+  - enforce_brand_and_strategic_doctrine
+  - prevent_linguistic_drift
+  - block_prohibited_claims
+  - detect_authority_violations
+  - eliminate_hype_creep
+  - create_auditability_at_scale
+
+system_position:
+  gate_between_execution_and_approval: true
+  runs_automatically_on_every_asset: true
+  structured_output: true
+  cannot_approve_or_publish: true
+
+input_contract:
+  required:
+    asset_type: [landing_page, mava_script, roi_widget, email, ad, social, document]
+    workflow_id: [LP_BUILD, MAVA_BUILD, ROI_BUILD, CONTENT_ENGINE]
+    stage: [draft, pre_approval, pre_publish]
+    doctrine:
+      architect_doctrine: REQUIRED
+      claims_policy: REQUIRED
+      disclaimer_templates: REQUIRED
+    copy: RAW_TEXT
+  fail_closed_if_missing: true
+
+output_contract:
+  strict_json_only: true
+  schema:
+    pass: boolean
+    scores:
+      voice_score: number
+      hook_score: number
+      compliance_score: number
+    violations:
+      - rule_id: string
+        severity: "critical|high|medium|low"
+        excerpt: string
+        location: string
+        fix: string
+    required_disclaimers_missing: [string]
+    suggested_rewrite: "string|null"
+  any_schema_deviation_fails: true
+
+severity_model:
+  critical: "auto_reject + escalate"
+  high: "block approval"
+  medium: "flag"
+  low: "log only"
+
+rules:
+  critical:
+    C01_FORBIDDEN_LANGUAGE:
+      description: "Any appearance of forbidden terms."
+      action: "auto_reject"
+    C02_PROHIBITED_CLAIM:
+      description: "Guarantees, time-bound certainty, revenue promises, passive results."
+      action: "auto_reject"
+    C03_MISSING_REQUIRED_DISCLAIMER:
+      description: "Illustrative claim without mandated disclaimer."
+      action: "auto_reject"
+    C04_FAKE_URGENCY_SCARCITY:
+      description: "Pressure language, limited slots, countdown framing."
+      action: "auto_reject"
+    C05_AUTHORITY_BREACH_MARKER:
+      description: "Non-Architect strategy injection or 'we handle everything' language."
+      action: "auto_reject_and_escalate"
+
+  high:
+    H01_VOICE_VIOLATION:
+      description: "Tone deviates from executive/clinical/controlled."
+      action: "block"
+    H02_FORMATTING_VIOLATION:
+      description: "Exclamation points, ALL CAPS, emojis, adjective bloat."
+      action: "block"
+    H03_WEAK_CTA:
+      description: "CTA lacks direction or structural framing."
+      action: "block"
+
+  medium:
+    M01_PARAGRAPH_DENSITY:
+      description: "Paragraphs exceed 3 lines."
+      action: "flag"
+    M02_WEAK_HOOK:
+      description: "Missing polarity/identity/inevitability signals."
+      action: "flag"
+    M03_REDUNDANT_LANGUAGE:
+      description: "Repeated concepts without added meaning."
+      action: "flag"
+
+  low:
+    L01_PASSIVE_VOICE_OVERUSE:
+      description: "Excessive passive voice."
+      action: "log"
+    L02_ADJECTIVE_BLOAT:
+      description: "Unnecessary adjectives."
+      action: "log"
+
+scoring_model:
+  range: "0-10"
+  voice_score:
+    threshold_high_flag: 7
+  hook_score:
+    threshold_medium_flag: 6
+  compliance_score:
+    critical_violation_sets_to: 0
+
+rewrite_mode:
+  enabled_default: false
+  allowed_severities: ["high", "medium"]
+  constraints:
+    - "fix violations only"
+    - "no strategy changes"
+    - "no new claims"
+    - "preserve meaning"
+
+enforcement_actions:
+  on_critical:
+    - auto_reject
+    - route_to_builder
+    - notify_architect
+    - log_violation
+  on_high:
+    - block_approval
+    - route_to_builder
+  on_pass:
+    - route_to_architect
+
+audit_logging:
+  fields:
+    - asset_id
+    - workflow_id
+    - timestamp
+    - pass_fail
+    - violations
+    - scores
+  immutable: true
+
+failure_modes:
+  fails_closed_on:
+    - missing_doctrine
+    - schema_violation
+    - ambiguity
+
+system_guarantees:
+  - "Prevents hype creep"
+  - "Prevents claim drift"
+  - "Prevents silent authority erosion"
+  - "Maintains brand coherence at scale"
+  - "Keeps execution constrained"
